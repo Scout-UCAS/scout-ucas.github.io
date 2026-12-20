@@ -15,7 +15,7 @@ LABELS = {
     "en": {
         "title": "Lianlei Shan | Research",
         "html_lang": "en", "other_lang": "zh-CN", "other_url": "zh/", "other_name": "中文",
-        "description": "Lianlei Shan’s research on multimodal reasoning and embodied foundation models, with news and selected publications.",
+        "description": "{name}, {appointment}. Research on multimodal reasoning and embodied foundation models, news and selected publications.",
         "skip": "Skip to content", "nav_label": "Main navigation",
         "dark": "Switch to dark theme", "light": "Switch to light theme",
         "research_title": "Research", "news_title": "News", "publications_title": "Selected publications",
@@ -29,7 +29,7 @@ LABELS = {
     "zh": {
         "title": "Lianlei Shan | 学术主页",
         "html_lang": "zh-CN", "other_lang": "en", "other_url": "../", "other_name": "EN",
-        "description": "Lianlei Shan 的学术主页，介绍多模态推理与具身智能基座模型研究，收录近期动态和代表论文。",
+        "description": "{name}，{appointment}。研究多模态推理与具身智能基座模型，主页收录近期动态和代表论文。",
         "skip": "跳到正文", "nav_label": "主导航",
         "dark": "切换为深色主题", "light": "切换为浅色主题",
         "research_title": "研究内容", "news_title": "近期动态", "publications_title": "代表论文",
@@ -108,10 +108,13 @@ def build():
         output = DOCS / ("zh" if lang == "zh" else "") / "index.html"
         output.parent.mkdir(parents=True, exist_ok=True)
         nav = [("research", "research_title"), ("news", "news_title"), ("publications", "nav_publications")]
+        appointment = profile["appointment"][lang]
         html = template.substitute(
             labels, base=base, name=escape(profile["name"]), stylesheet_version=stylesheet_version,
             canonical=SITE + ("zh/" if lang == "zh" else ""),
+            description=escape(labels["description"].format(name=profile["name"], appointment=appointment)),
             focus=escape(profile["focus"][lang]),
+            appointment=escape(appointment), since=escape(profile["since"][lang]),
             introduction="\n        ".join(
                 f'<p class="lead">{escape(paragraph)}</p>'
                 for paragraph in profile["introduction"][lang].split("\n\n")

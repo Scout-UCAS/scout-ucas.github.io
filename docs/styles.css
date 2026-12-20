@@ -78,8 +78,11 @@ nav a, .language { color: var(--body); font-size: .91rem; }
 }
 .focus, .venue, time { font-family: var(--mono); }
 .focus { font-size: .79rem; font-weight: 500; line-height: 1.5; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin-bottom: .85rem; }
-h1 { font-size: clamp(3.35rem, 6.6vw, 5.2rem); line-height: 1.03; letter-spacing: -.06em; margin-bottom: 1.25rem; }
+h1 { font-size: clamp(3.35rem, 6.6vw, 5.2rem); line-height: 1.03; letter-spacing: -.06em; margin-bottom: .85rem; }
 .hero-copy { max-width: 44rem; }
+.appointment { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .9rem; margin-bottom: 1.25rem; line-height: 1.45; }
+.appointment strong { color: var(--ink); font-size: 1.075rem; font-weight: 550; text-wrap: balance; }
+.appointment span { color: var(--muted); font-size: .925rem; }
 .lead { color: var(--ink); font-size: clamp(1.13rem, 1.55vw, 1.35rem); line-height: 1.55; letter-spacing: -.012em; }
 .lead + .lead { margin-top: .75rem; }
 .bio { margin-top: .85rem; max-width: 63ch; line-height: 1.7; }
@@ -145,8 +148,8 @@ html[lang="zh-CN"] h2, html[lang="zh-CN"] .research-grid h3 { letter-spacing: .0
   h1 { font-size: clamp(2.4rem, 8.5vw, 3.3rem); margin-bottom: 0; }
   .portrait-wrap { grid-area: 1 / 2; padding: .22rem; border-radius: .55rem; }
   .portrait { border-radius: .35rem; }
-  .hero .lead, .hero .bio, .hero .profile-links { grid-column: 1 / -1; }
-  .profile-heading + .lead { margin-top: 1.25rem; }
+  .hero .appointment, .hero .lead, .hero .bio, .hero .profile-links { grid-column: 1 / -1; }
+  .appointment { margin-block: 1.25rem 1rem; }
   .lead { line-height: 1.5; }
   .section { padding-block: 1.75rem 2.1rem; }
   .section, #research [id], .paper { scroll-margin-top: 6.6rem; }
