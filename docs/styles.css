@@ -91,7 +91,8 @@ h1 { font-size: clamp(3.35rem, 6.6vw, 5.2rem); line-height: 1.03; letter-spacing
 .pill-primary { background: var(--tint); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 23%, var(--paper)); }
 .pill:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 .portrait-wrap { width: 100%; padding: .55rem; border: 1px solid var(--line); border-radius: .85rem; background: white; }
-.portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+.portrait-frame { display: block; aspect-ratio: 1; overflow: hidden; border-radius: .5rem; }
+.portrait { width: 110%; max-width: none; margin-left: -5%; }
 .section { border-top: 1px solid var(--line); padding-block: 2.2rem 3rem; }
 .section, #research [id], .paper { scroll-margin-top: 5.3rem; }
 h2 { font-size: clamp(2rem, 3.4vw, 2.65rem); line-height: 1.18; letter-spacing: -.045em; margin-bottom: 1.4rem; }
@@ -147,7 +148,7 @@ html[lang="zh-CN"] :is(.wordmark, h1, h2, .research-grid h3) { letter-spacing: .
   .focus { font-size: .76rem; margin-bottom: .45rem; }
   h1 { font-size: clamp(2.4rem, 8.5vw, 3.3rem); margin-bottom: 0; }
   .portrait-wrap { grid-area: 1 / 2; padding: .22rem; border-radius: .55rem; }
-  .portrait { border-radius: .35rem; }
+  .portrait-frame { border-radius: .35rem; }
   .hero .appointment, .hero .lead, .hero .bio, .hero .profile-links { grid-column: 1 / -1; }
   .appointment { margin-block: 1.25rem 1rem; }
   .lead { line-height: 1.5; }
