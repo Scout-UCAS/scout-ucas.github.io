@@ -13,7 +13,7 @@ SITE = "https://scout-ucas.github.io/"
 
 LABELS = {
     "en": {
-        "title": "Lianlei Shan | Research",
+        "title": "{name} | Research",
         "html_lang": "en", "other_lang": "zh-CN", "other_url": "zh/", "other_name": "中文",
         "description": "{name}, {appointment}. Research on multimodal reasoning and embodied foundation models, news and selected publications.",
         "skip": "Skip to content", "nav_label": "Main navigation",
@@ -27,7 +27,7 @@ LABELS = {
         "figure": "View figure for", "credits": "Image credits", "top": "Back to top"
     },
     "zh": {
-        "title": "Lianlei Shan | 学术主页",
+        "title": "{name} | 学术主页",
         "html_lang": "zh-CN", "other_lang": "en", "other_url": "../", "other_name": "EN",
         "description": "{name}，{appointment}。研究多模态推理与具身智能基座模型，主页收录近期动态和代表论文。",
         "skip": "跳到正文", "nav_label": "主导航",
@@ -102,17 +102,20 @@ def build():
     template = Template((HERE / "page.html").read_text(encoding="utf-8"))
     stylesheet_version = sha256((DOCS / "styles.css").read_bytes()).hexdigest()[:12]
     profile = content["profile"]
-    profile_names = {profile["name"], *profile.get("publication_aliases", [])}
+    localized_names = profile.get("localized_names", {})
+    profile_names = {profile["name"], *localized_names.values(), *profile.get("publication_aliases", [])}
     for lang, labels in LABELS.items():
         base = "../" if lang == "zh" else ""
         output = DOCS / ("zh" if lang == "zh" else "") / "index.html"
         output.parent.mkdir(parents=True, exist_ok=True)
         nav = [("research", "research_title"), ("news", "news_title"), ("publications", "nav_publications")]
+        name = localized_names.get(lang, profile["name"])
         appointment = profile["appointment"][lang]
         html = template.substitute(
-            labels, base=base, name=escape(profile["name"]), stylesheet_version=stylesheet_version,
+            labels, base=base, name=escape(name), stylesheet_version=stylesheet_version,
             canonical=SITE + ("zh/" if lang == "zh" else ""),
-            description=escape(labels["description"].format(name=profile["name"], appointment=appointment)),
+            title=escape(labels["title"].format(name=name)),
+            description=escape(labels["description"].format(name=name, appointment=appointment)),
             focus=escape(profile["focus"][lang]),
             appointment=escape(appointment), since=escape(profile["since"][lang]),
             introduction="\n        ".join(

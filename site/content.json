@@ -1,6 +1,7 @@
 {
   "profile": {
     "name": "Lianlei Shan",
+    "localized_names": {"zh": "单连磊"},
     "publication_aliases": ["Leo Shawn", "Leo Shan"],
     "github": "https://github.com/Scout-UCAS",
     "scholar": "https://scholar.google.com/citations?user=V5YWfWgAAAAJ",
@@ -10,8 +11,8 @@
       "zh": "多模态学习 · 强化学习"
     },
     "appointment": {
-      "en": "Academic Associate Professor, University of Chinese Academy of Sciences",
-      "zh": "中国科学院大学学术副教授"
+      "en": "Tenure-Track Assistant Professor, University of Chinese Academy of Sciences",
+      "zh": "中国科学院大学长聘轨助理教授"
     },
     "since": {
       "en": "Since December 2025",

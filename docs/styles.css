@@ -126,7 +126,7 @@ time { color: var(--accent); font-size: .88rem; padding-top: .14rem; }
 .footer a { color: var(--muted); }
 .footer div { display: flex; gap: 1.15rem; }
 :lang(zh-CN) .focus { letter-spacing: .06em; }
-html[lang="zh-CN"] h2, html[lang="zh-CN"] .research-grid h3 { letter-spacing: .005em; }
+html[lang="zh-CN"] :is(.wordmark, h1, h2, .research-grid h3) { letter-spacing: .005em; }
 @media (max-width: 48rem) {
   .shell { width: calc(100% - 2.5rem); }
   .masthead-inner { column-gap: .85rem; }
